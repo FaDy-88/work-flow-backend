@@ -5,6 +5,7 @@ const {
   loadAssignee,
 } = require("../../services/task.service");
 const { nextTaskCode } = require("../../services/code.service");
+const notify = require("../../services/notify.service");
 const sendResponse = require("../../utils/response");
 const updateProjectProgress = require("./update-progress");
 
@@ -31,6 +32,10 @@ const createTask = async (req, res, next) => {
       createdBy: req.user._id,
     });
 
+    await notify({ _id: assigneeId, taskAlerts: { $ne: false } }, req.user._id, {
+      title: `${req.user.name} assigned you “${task.title}”`,
+      to: `/tasks/${task.code}`,
+    });
     await updateProjectProgress(targetProject._id);
     await task.populate(TASK_POPULATE);
 

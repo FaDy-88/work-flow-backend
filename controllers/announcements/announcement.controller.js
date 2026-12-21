@@ -1,5 +1,6 @@
 const Announcement = require("../../model/announcement.model");
 const ApiError = require("../../utils/ApiError");
+const notify = require("../../services/notify.service");
 const sendResponse = require("../../utils/response");
 const {
   getPagination,
@@ -73,6 +74,11 @@ exports.create = async (req, res, next) => {
       author: req.user._id,
     });
 
+    await notify(
+      announcement.department === "All" ? {} : { department: announcement.department },
+      req.user._id,
+      { title: `New announcement: ${announcement.title}`, to: "/announcements" },
+    );
     await announcement.populate("author", "name role jobTitle avatar");
     return sendResponse(res, 201, "Announcement published.", announcement);
   } catch (err) {

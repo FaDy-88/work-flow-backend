@@ -1,6 +1,7 @@
 const Leave = require("../../model/leave.model");
 const User = require("../../model/user.model");
 const ApiError = require("../../utils/ApiError");
+const notify = require("../../services/notify.service");
 const sendResponse = require("../../utils/response");
 const { getPagination, pageMeta, oneOf } = require("../../utils/query");
 const { parseISODate } = require("../../utils/dates");
@@ -125,6 +126,11 @@ exports.create = async (req, res, next) => {
       reason,
     });
 
+    await notify(
+      { role: { $in: ["Admin", "Manager"] }, leaveAlerts: { $ne: false } },
+      req.user._id,
+      { title: `${req.user.name} requested ${type} leave`, to: "/leave-requests" },
+    );
     await leave.populate("employee", "name email jobTitle department avatar");
     return sendResponse(res, 201, "Leave request submitted.", leave);
   } catch (err) {
@@ -178,6 +184,12 @@ exports.review = async (req, res, next) => {
     leave.reviewedBy = req.user._id;
     leave.reviewedAt = new Date();
     await leave.save();
+
+    await notify(
+      { _id: leave.employee, leaveAlerts: { $ne: false } },
+      req.user._id,
+      { title: `Your leave request was ${status.toLowerCase()}`, to: "/leave-requests" },
+    );
 
     await leave.populate([
       {

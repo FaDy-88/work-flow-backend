@@ -16,4 +16,6 @@ router.use("/users", require("./users/user.routes"));
 router.use("/leaves", require("./leaves/leave.routes"));
 router.use("/announcements", require("./announcements/announcement.routes"));
 
+router.use("/notifications", require("./notifications/notification.routes"));
+
 module.exports = router;
