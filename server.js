@@ -1,4 +1,4 @@
-
+require("dns").setServers(["8.8.8.8", "1.1.1.1"]);
 const { port } = require("./config/env");
 const connectdb = require("./config/db");
 const app = require("./app.js");
