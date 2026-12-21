@@ -1,4 +1,12 @@
-const { z } = require("../common");
+const { z, objectId } = require("../common");
 const fields = require("./task.fields");
 
-module.exports = z.object(fields).partial();
+const checklistItem = z.object({
+  _id: objectId.optional(),
+  text: z.string().trim().min(1),
+  completed: z.boolean(),
+});
+
+module.exports = z.object(fields).partial().extend({
+  checklist: z.array(checklistItem).optional(),
+});
