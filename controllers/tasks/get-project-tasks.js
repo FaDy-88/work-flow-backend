@@ -18,7 +18,7 @@ const getProjectTasks = async (req, res, next) => {
         { code: { $regex: search, $options: "i" } },
       ];
     }
-
+    if (req.user.role === "Employee") filter.assignee = req.user._id;
     const tasks = await Task.find(filter)
       .sort({ createdAt: 1 })
       .populate(TASK_POPULATE);

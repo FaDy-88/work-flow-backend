@@ -11,7 +11,12 @@ const getProject = async (req, res, next) => {
     if (!project) {
       throw new ApiError(404, "Project not found.");
     }
-
+if (
+  req.user.role === "Employee" &&
+  !project.members.some((m) => m.id === req.user.id)
+) {
+  throw new ApiError(403, "You do not have permission to view this project.");
+}
     return sendResponse(res, 200, "Project fetched successfully", project);
   } catch (err) {
     next(err);

@@ -6,6 +6,7 @@ const getAllProjects = async (req, res, next) => {
     const { status, priority, search } = req.query;
     const filter = {};
 
+    if (req.user.role === "Employee") filter.members = req.user._id;
     if (status) filter.status = status;
     if (priority) filter.priority = priority;
     if (search) {
