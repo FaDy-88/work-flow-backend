@@ -9,7 +9,7 @@ const connectdb = async () => {
   if (!connecting) {
     connecting = mongoose
       .connect(mongodbUrl, {
-        maxPoolSize: 5,
+        maxPoolSize: 10,
         serverSelectionTimeoutMS: 10000,
         socketTimeoutMS: 45000,
       })
