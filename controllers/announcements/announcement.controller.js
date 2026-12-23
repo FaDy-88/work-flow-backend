@@ -27,6 +27,11 @@ exports.list = async (req, res, next) => {
       filter.department = { $in: ["All", str(req.query.department)] };
     }
 
+    // Employees only see company-wide news and their own department
+    if (req.user.role === "Employee") {
+      filter.department = { $in: ["All", req.user.department] };
+    }
+
     const [items, total] = await Promise.all([
       Announcement.find(filter)
         .populate("author", "name role jobTitle avatar")
