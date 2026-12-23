@@ -1,3 +1,4 @@
+const { searchRegex } = require("../../utils/query");
 const Project = require("../../model/project.model");
 const sendResponse = require("../../utils/response");
 
@@ -11,8 +12,8 @@ const getAllProjects = async (req, res, next) => {
     if (priority) filter.priority = priority;
     if (search) {
       filter.$or = [
-        { name: { $regex: search, $options: "i" } },
-        { description: { $regex: search, $options: "i" } },
+        { name: { $regex: searchRegex(search) || /(?:)/ } },
+        { description: { $regex: searchRegex(search) || /(?:)/ } },
       ];
     }
 

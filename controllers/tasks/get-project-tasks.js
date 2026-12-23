@@ -1,3 +1,4 @@
+const { searchRegex } = require("../../utils/query");
 const Task = require("../../model/task.model");
 const { TASK_POPULATE } = require("../../services/task.service");
 const sendResponse = require("../../utils/response");
@@ -14,8 +15,8 @@ const getProjectTasks = async (req, res, next) => {
     if (assignee) filter.assignee = assignee;
     if (search) {
       filter.$or = [
-        { title: { $regex: search, $options: "i" } },
-        { code: { $regex: search, $options: "i" } },
+        { title: { $regex: searchRegex(search) || /(?:)/ } },
+        { code: { $regex: searchRegex(search) || /(?:)/ } },
       ];
     }
     if (req.user.role === "Employee") filter.assignee = req.user._id;

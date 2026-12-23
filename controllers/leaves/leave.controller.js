@@ -15,9 +15,13 @@ const balanceKeyMap = {
   Emergency: "emergency",
 };
 
+// Working days only: Friday (5) and Saturday (6) are the weekend
 const calcDays = (start, end) => {
-  const msPerDay = 1000 * 60 * 60 * 24;
-  return Math.floor((end - start) / msPerDay) + 1;
+  let days = 0;
+  for (let d = new Date(start); d <= end; d.setUTCDate(d.getUTCDate() + 1)) {
+    if (![5, 6].includes(d.getUTCDay())) days += 1;
+  }
+  return days;
 };
 
 exports.list = async (req, res, next) => {
@@ -91,6 +95,9 @@ exports.create = async (req, res, next) => {
     }
 
     const days = calcDays(start, end);
+    if (days === 0) {
+      throw new ApiError(400, "The selected dates are all weekend days.");
+    }
 
     const overlap = await Leave.findOne({
       employee: req.user._id,

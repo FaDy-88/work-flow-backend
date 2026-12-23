@@ -71,12 +71,15 @@ exports.updateProfile = async (req, res, next) => {
 
 exports.changePassword = async (req, res, next) => {
   try {
-    const { newPassword, confirmPassword } = req.body || {};
+    const { currentPassword, newPassword, confirmPassword } = req.body || {};
     validatePassword(newPassword);
     if (newPassword !== confirmPassword) {
       throw new ApiError(400, "Passwords do not match.");
     }
     const user = await User.findById(req.user.id).select("+password");
+    if (!(await user.comparePassword(String(currentPassword || "")))) {
+      throw new ApiError(400, "Your current password is incorrect.");
+    }
     user.password = newPassword;
     await user.save();
     res.status(200).json({
