@@ -18,4 +18,6 @@ router.use("/announcements", require("./announcements/announcement.routes"));
 
 router.use("/notifications", require("./notifications/notification.routes"));
 
+router.use("/team", require("./team/team.routes"));
+
 module.exports = router;
