@@ -4,4 +4,6 @@ module.exports = {
   getTask: require("./get-task"),
   updateTask: require("./update-task"),
   deleteTask: require("./delete-task"),
+  updateMyTask: require("./update-my-task"),
+  addComment: require("./add-comment"),
 };

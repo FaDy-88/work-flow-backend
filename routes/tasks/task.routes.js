@@ -9,6 +9,9 @@ const {
 const createTaskSchema = require("../../validators/tasks/create-task.validator");
 const updateTaskSchema = require("../../validators/tasks/update-task.validator");
 
+const myTaskSchema = require("../../validators/tasks/my-task.validator");
+const commentSchema = require("../../validators/tasks/comment.validator");
+
 router.use(protect);
 router.param("projectId", validateObjectId);
 
@@ -44,6 +47,18 @@ router.patch(
   authorize("task:update"),
   validate(updateTaskSchema),
   tasks.updateTask,
+);
+router.patch(
+  "/:id/my-progress",
+  authorize("task:read"),
+  validate(myTaskSchema),
+  tasks.updateMyTask,
+);
+router.post(
+  "/:id/comments",
+  authorize("task:read"),
+  validate(commentSchema),
+  tasks.addComment,
 );
 router.delete("/:id", authorize("task:delete"), tasks.deleteTask);
 
