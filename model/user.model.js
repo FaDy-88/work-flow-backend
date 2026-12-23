@@ -27,6 +27,8 @@ const userSchema = new mongoose.Schema(
     password: { type: String, required: true, select: false },
     role: { type: String, enum: ROLES, default: "Employee" },
     status: { type: String, enum: USER_STATUSES, default: "Active" },
+    // false for self sign-up until an Admin approves the account
+    approved: { type: Boolean, default: true },
     jobTitle: { type: String, trim: true, maxlength: 80, default: "" },
     department: { type: String, trim: true, maxlength: 80, default: "" },
     phone: { type: String, trim: true, maxlength: 30, default: "" },

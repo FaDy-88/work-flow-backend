@@ -5,6 +5,10 @@ const { protect } = require("../../middleware/auth.middleware");
 
 // Basic contact details that every logged-in user can see
 router.get("/", protect, async (req, res) => {
+  if (!req.user.approved) {
+    const message = "Your account is waiting for admin approval.";
+    return res.status(403).json({ status: 403, message, data: null });
+  }
   const users = await User.find({ status: { $ne: "Inactive" } })
     .select("name email phone jobTitle department role avatar.url")
     .sort({ name: 1 });

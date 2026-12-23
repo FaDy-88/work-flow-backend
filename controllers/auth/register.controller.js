@@ -49,6 +49,7 @@ const register = async (req, res, next) => {
       jobTitle: jobTitle.trim(),
       department: department.trim(),
       role: "Employee",
+      approved: false,
       avatar: image,
     });
 

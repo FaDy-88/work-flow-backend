@@ -20,6 +20,11 @@ router.patch(
   authorize("user:update"),
   require("../../controllers/users/reset-password"),
 );
+router.patch(
+  "/:id/approve",
+  authorize("user:update"),
+  require("../../controllers/users/approve-user"),
+);
 router.delete("/:id", authorize("user:deactivate"), c.deactivate);
 
 module.exports = router;
